@@ -11,7 +11,7 @@ const setup = () => {
     const calls = [];
     let nextTimer = 0;
     const form = {
-        dataset: { userAvailabilityUrl: '/super-admin/users/check-availability' },
+        dataset: { userAvailabilityUrl: '/admin/users/check-availability' },
         fields: [],
         querySelector: () => ({ value: 'csrf-token' }),
         querySelectorAll() { return this.fields; },
@@ -74,7 +74,7 @@ test('typing debounces checks and sends only the current field and value with CS
     await ctx.fire();
     assert.equal(ctx.calls.length, 1);
     const { url, options } = ctx.calls[0];
-    assert.equal(url, '/super-admin/users/check-availability');
+    assert.equal(url, '/admin/users/check-availability');
     assert.equal(options.method, 'POST');
     assert.equal(options.headers['X-CSRF-TOKEN'], 'csrf-token');
     assert.deepEqual(JSON.parse(options.body), { field: 'email', value: 'latest@example.test' });
@@ -145,7 +145,7 @@ test('empty, disabled, malformed and excessive values do not trigger requests', 
 
 test('blur checks immediately and delegated handlers also work on newly inserted edit forms', async () => {
     const ctx = setup();
-    const editForm = { ...ctx.form, fields: [], dataset: { userAvailabilityUrl: '/admin-dean/users/public-id/check-availability' } };
+    const editForm = { ...ctx.form, fields: [], dataset: { userAvailabilityUrl: '/dean/users/public-id/check-availability' } };
     const field = ctx.addField('email', editForm);
     field.value = 'edited@example.test';
     ctx.emit('focusout', field);

@@ -108,7 +108,7 @@ class UserController extends BaseController
         $createdUser = DB::transaction(function () use ($validated, $user, $scopedCollege, $accounts, $managedRoles) {
             $createdUser = $accounts->createAccount($validated, $managedRoles->all());
 
-            Log::info('User account created by admin/dean.', [
+            Log::info('User account created by dean.', [
                 'actor_id' => $user->id,
                 'user_id' => $createdUser->id,
                 'base_role' => $validated['base_role'],
@@ -231,7 +231,7 @@ class UserController extends BaseController
         DB::transaction(function () use ($targetUser, $validated, $actor, $scopedCollege, $accounts, $managedRoles) {
             $accounts->updateAccount($targetUser, $validated, $managedRoles);
 
-            Log::info('User account updated by admin/dean.', [
+            Log::info('User account updated by dean.', [
                 'actor_id' => $actor->id,
                 'user_id' => $targetUser->id,
                 'base_role' => $validated['base_role'],
@@ -262,7 +262,7 @@ class UserController extends BaseController
                 throw ValidationException::withMessages(['user' => $reason]);
             }
 
-            Log::info('User account deleted by admin/dean.', [
+            Log::info('User account deleted by dean.', [
                 'actor_id' => $actor->id,
                 'user_id' => $targetUser->id,
                 'college_id' => $scopedCollege->college_id,

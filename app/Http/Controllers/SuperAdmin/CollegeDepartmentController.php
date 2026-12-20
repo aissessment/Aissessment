@@ -48,7 +48,7 @@ class CollegeDepartmentController extends Controller
 
         $college = College::create($validated);
 
-        Log::info('College created by super admin.', [
+        Log::info('College created by admin.', [
             'actor_id' => Auth::id(),
             'college_id' => $college->college_id,
             'college_name' => $college->college_name,
@@ -76,7 +76,7 @@ class CollegeDepartmentController extends Controller
 
         $department = Department::create($validated);
 
-        Log::info('Department created by super admin.', [
+        Log::info('Department created by admin.', [
             'actor_id' => Auth::id(),
             'department_id' => $department->department_id,
             'department_name' => $department->dept_name,
@@ -113,7 +113,7 @@ class CollegeDepartmentController extends Controller
 
         $college->update($validated);
 
-        Log::info('College updated by super admin.', [
+        Log::info('College updated by admin.', [
             'actor_id' => Auth::id(),
             'college_id' => $college->college_id,
             'college_name' => $college->college_name,
@@ -142,7 +142,7 @@ class CollegeDepartmentController extends Controller
 
         $department->update($validated);
 
-        Log::info('Department updated by super admin.', [
+        Log::info('Department updated by admin.', [
             'actor_id' => Auth::id(),
             'department_id' => $department->department_id,
             'department_name' => $department->dept_name,
@@ -194,7 +194,7 @@ class CollegeDepartmentController extends Controller
                 ->withErrors("Unable to delete {$collegeName} right now. Please try again.");
         }
 
-        Log::info('College deleted by super admin.', [
+        Log::info('College deleted by admin.', [
             'actor_id' => Auth::id(),
             'college_id' => $college->college_id,
             'college_name' => $collegeName,
@@ -241,7 +241,7 @@ class CollegeDepartmentController extends Controller
                 ->withErrors("Unable to delete {$departmentName} right now. Please try again.");
         }
 
-        Log::info('Department deleted by super admin.', [
+        Log::info('Department deleted by admin.', [
             'actor_id' => Auth::id(),
             'department_id' => $department->department_id,
             'department_name' => $departmentName,

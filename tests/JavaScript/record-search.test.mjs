@@ -71,7 +71,7 @@ test('empty results use current-feature feedback and the correct student placeho
 
 const runSearchForm = (fields, recordSearch = true, audit = false) => {
     const calls = [];
-    const action = audit ? 'http://localhost/super-admin/audit-logs' : 'http://localhost/super-admin/users';
+    const action = audit ? 'http://localhost/admin/audit-logs' : 'http://localhost/admin/users';
     const form = {
         id: audit ? 'auditFilterForm' : 'recordSearchForm',
         method: 'GET',
@@ -86,8 +86,8 @@ const runSearchForm = (fields, recordSearch = true, audit = false) => {
         URL, URLSearchParams,
         FormData: class { forEach(callback) { fields.forEach(callback); } },
         window: { location: { href: audit
-            ? 'http://localhost/super-admin/audit-logs?search=old&page=4'
-            : 'http://localhost/super-admin/users?tab=students&program=2&department=1&search=old&page=4&teachers_page=3&students_page=2' } },
+            ? 'http://localhost/admin/audit-logs?search=old&page=4'
+            : 'http://localhost/admin/users?tab=students&program=2&department=1&search=old&page=4&teachers_page=3&students_page=2' } },
         document: { addEventListener(_event, callback) { context.submit = callback; } },
         loadPortalPage: async (...args) => { calls.push(args); return true; },
     };
@@ -131,7 +131,7 @@ test('audit role filtering keeps the audit URL when the Action dropdown shadows 
         ['search', 'Account'], ['role', 'instructor'], ['module', 'Users'],
         ['action', ''], ['from', '2026-10-01'], ['to', '2026-10-17'],
     ]), true, true);
-    assert.equal(result.url.pathname, '/super-admin/audit-logs');
+    assert.equal(result.url.pathname, '/admin/audit-logs');
     assert.equal(result.url.searchParams.get('role'), 'instructor');
     assert.equal(result.url.searchParams.get('search'), 'Account');
     assert.equal(result.url.searchParams.get('module'), 'Users');
@@ -145,11 +145,11 @@ test('audit role filtering keeps the audit URL when the Action dropdown shadows 
 
 test('audit Action filtering and clearing filters keep the audit URL and selected values', () => {
     const filtered = runSearchForm(new Map([['role', 'student'], ['action', 'UPDATE']]), true, true);
-    assert.equal(filtered.url.pathname, '/super-admin/audit-logs');
+    assert.equal(filtered.url.pathname, '/admin/audit-logs');
     assert.equal(filtered.url.searchParams.get('role'), 'student');
     assert.equal(filtered.url.searchParams.get('action'), 'UPDATE');
     const cleared = runSearchForm(new Map([['role', ''], ['action', ''], ['search', '']]), true, true);
-    assert.equal(cleared.url.pathname, '/super-admin/audit-logs');
+    assert.equal(cleared.url.pathname, '/admin/audit-logs');
     assert.equal(cleared.url.search, '');
 });
 

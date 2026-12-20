@@ -51,7 +51,7 @@ class ProgramController extends Controller
         $department = Department::query()->findOrFail($validated['department_id']);
         $program = Program::create($validated);
 
-        Log::info('Program created by super admin.', [
+        Log::info('Program created by admin.', [
             'actor_id' => Auth::id(),
             'program_id' => $program->program_id,
             'program_name' => $program->program_name,
@@ -85,7 +85,7 @@ class ProgramController extends Controller
         $department = Department::query()->findOrFail($validated['department_id']);
         $program->update($validated);
 
-        Log::info('Program updated by super admin.', [
+        Log::info('Program updated by admin.', [
             'actor_id' => Auth::id(),
             'program_id' => $program->program_id,
             'program_name' => $program->program_name,
@@ -121,7 +121,7 @@ class ProgramController extends Controller
 
         $program->delete();
 
-        Log::warning('Program deleted by super admin.', [
+        Log::warning('Program deleted by admin.', [
             'actor_id' => Auth::id(),
             'program_id' => $programId,
             'program_name' => $programName,

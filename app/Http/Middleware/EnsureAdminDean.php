@@ -39,7 +39,7 @@ class EnsureAdminDean
             ->exists();
 
         if (! $hasDeanAccess || $user->hasRole('super_admin')) {
-            Log::warning('Unauthorized admin/dean portal access attempt.', [
+            Log::warning('Unauthorized dean portal access attempt.', [
                 'user_id' => $user->id,
                 'email' => $user->email,
                 'path' => $request->path(),

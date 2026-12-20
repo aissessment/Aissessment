@@ -72,7 +72,7 @@ Route::middleware(['auth', 'password_changed', 'no_cache'])->group(function () {
 });
 
 Route::middleware(['auth', 'super_admin', 'password_changed', 'no_cache'])
-    ->prefix('super-admin')
+    ->prefix('admin')
     ->name('super-admin.')
     ->group(function () {
         Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
@@ -159,7 +159,7 @@ Route::middleware(['auth', 'instructor', 'password_changed', 'no_cache'])
     });
 
 Route::middleware(['auth', 'admin_dean', 'password_changed', 'no_cache'])
-    ->prefix('admin-dean')
+    ->prefix('dean')
     ->name('admin-dean.')
     ->group(function () {
         Route::get('/dashboard', [AdminDeanDashboardController::class, 'index'])->name('dashboard');

@@ -232,7 +232,7 @@ class UserController extends Controller
         $createdUser = DB::transaction(function () use ($validated, $accounts, $managedRoles) {
             $user = $accounts->createAccount($validated, $managedRoles->all());
 
-            Log::info('User account created by super admin.', [
+            Log::info('User account created by admin.', [
                 'actor_id' => Auth::id(),
                 'user_id' => $user->id,
                 'email' => $user->email,
@@ -358,7 +358,7 @@ class UserController extends Controller
         DB::transaction(function () use ($user, $validated, $accounts, $managedRoles) {
             $accounts->updateAccount($user, $validated, $managedRoles->all());
 
-            Log::info('User account updated by super admin.', [
+            Log::info('User account updated by admin.', [
                 'actor_id' => Auth::id(),
                 'user_id' => $user->id,
                 'email' => $user->email,
@@ -400,7 +400,7 @@ class UserController extends Controller
                 throw ValidationException::withMessages(['user' => $reason]);
             }
 
-            Log::warning('User account deleted by super admin.', [
+            Log::warning('User account deleted by admin.', [
                 'actor_id' => Auth::id(),
                 'user_id' => $targetUser->id,
                 'email' => $targetUser->email,

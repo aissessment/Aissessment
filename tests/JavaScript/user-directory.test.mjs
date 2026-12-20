@@ -33,7 +33,7 @@ const createPageContext = () => {
     const topbar = { innerHTML: 'current search field', searchValue: 'Person' };
     const elements = { '.page-container': container, '.sidebar': sidebar, '.topbar': topbar };
     const window = {
-        location: { href: 'http://localhost/super-admin/users?tab=students&department=1&program=2', pathname: '/super-admin/users' },
+        location: { href: 'http://localhost/admin/users?tab=students&department=1&program=2', pathname: '/admin/users' },
         scrollX: 5, scrollY: 640,
         scrollTo(x, y) { this.scrollX = x; this.scrollY = y; },
         history: {
@@ -152,8 +152,8 @@ test('a tab changed while search is pending remains selected when results arrive
 
 test('normal navigation still replaces page chrome and resets scroll', async () => {
     const { context, window, sidebar, topbar } = createPageContext();
-    assert.equal(await context.loadPortalPage('http://localhost/super-admin/programs'), true);
-    assert.equal(window.location.pathname, '/super-admin/programs');
+    assert.equal(await context.loadPortalPage('http://localhost/admin/programs'), true);
+    assert.equal(window.location.pathname, '/admin/programs');
     assert.equal(sidebar.innerHTML, 'new chrome');
     assert.equal(topbar.innerHTML, 'new chrome');
     assert.deepEqual([window.scrollX, window.scrollY], [0, 0]);
@@ -166,8 +166,8 @@ test('a late filter response cannot overwrite the most recent selection', async 
     context.fetch = (url) => url.includes('program=1')
         ? firstResponse
         : Promise.resolve({ ok: true, text: async () => 'second filter rows' });
-    const first = context.loadPortalPage('http://localhost/super-admin/users?tab=students&program=1', true, true);
-    await context.loadPortalPage('http://localhost/super-admin/users?tab=students&program=2', true, true);
+    const first = context.loadPortalPage('http://localhost/admin/users?tab=students&program=1', true, true);
+    await context.loadPortalPage('http://localhost/admin/users?tab=students&program=2', true, true);
     resolveFirst({ ok: true, text: async () => 'outdated rows' });
     await first;
     assert.equal(container.innerHTML, 'second filter rows');
@@ -224,7 +224,7 @@ const createFormContext = () => {
     const button = { disabled: false };
     const modal = { classList: classList(['show']), addEventListener(_name, handler) { this.onHidden = handler; } };
     const form = {
-        action: 'http://localhost/super-admin/users/test-user', method: 'POST',
+        action: 'http://localhost/admin/users/test-user', method: 'POST',
         dataset: { reloadPageOnSuccess: 'true', preservePageState: 'true' },
         querySelectorAll: () => [button], querySelector: () => errorBox,
         closest: (selector) => selector === '.modal' ? modal : form,
@@ -234,7 +234,7 @@ const createFormContext = () => {
     const context = {
         document: { addEventListener(_name, handler) { context.submit = handler; } },
         URL,
-        window: { location: { href: 'http://localhost/super-admin/users?tab=students&program=2' } },
+        window: { location: { href: 'http://localhost/admin/users?tab=students&program=2' } },
         fetch: async () => ({ ok: true, headers: { get: () => 'application/json' }, json: async () => ({ message: 'Saved.' }) }),
         FormData: class {},
         formErrorMessage: async () => 'The email has already been taken.',
@@ -305,7 +305,7 @@ test('refresh failure after saving reports that the data was already saved', asy
 
 test('account creation shows a busy state, resets after saving, and reports email delivery failure separately', async () => {
     const { context, form, button, modal, messages, refreshCalls, submit } = createFormContext();
-    form.action = 'http://localhost/super-admin/users';
+    form.action = 'http://localhost/admin/users';
     form.dataset.resetOnSuccess = 'true';
     form.dataset.submittingText = 'Creating...';
     form.reset = () => form.resets = (form.resets || 0) + 1;
