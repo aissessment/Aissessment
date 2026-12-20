@@ -1,13 +1,20 @@
 <?php
 
-use App\Http\Controllers\AdminDean\DashboardController as AdminDeanDashboardController;
-use App\Http\Controllers\AdminDean\DepartmentController as AdminDeanDepartmentController;
-use App\Http\Controllers\AdminDean\DesignationController as AdminDeanDesignationController;
-use App\Http\Controllers\AdminDean\TeacherController as AdminDeanTeacherController;
-use App\Http\Controllers\AdminDean\UserController as AdminDeanUserController;
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\CollegeDepartmentController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PassingRateController;
+use App\Http\Controllers\Admin\ProgramController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\PasswordSetupController;
+use App\Http\Controllers\Dean\DashboardController as DeanDashboardController;
+use App\Http\Controllers\Dean\DepartmentController as DeanDepartmentController;
+use App\Http\Controllers\Dean\DesignationController as DeanDesignationController;
+use App\Http\Controllers\Dean\TeacherController as DeanTeacherController;
+use App\Http\Controllers\Dean\UserController as DeanUserController;
 use App\Http\Controllers\DepartmentChair\DashboardController as DepartmentChairDashboardController;
 use App\Http\Controllers\DepartmentChair\ProgramController as DepartmentChairProgramController;
 use App\Http\Controllers\DepartmentChair\ReportController as DepartmentChairReportController;
@@ -31,13 +38,6 @@ use App\Http\Controllers\Student\AssessmentController as StudentAssessmentContro
 use App\Http\Controllers\Student\ClassController as StudentClassController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\ResultController as StudentResultController;
-use App\Http\Controllers\SuperAdmin\AuditLogController;
-use App\Http\Controllers\SuperAdmin\CollegeDepartmentController;
-use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
-use App\Http\Controllers\SuperAdmin\PassingRateController;
-use App\Http\Controllers\SuperAdmin\ProgramController;
-use App\Http\Controllers\SuperAdmin\RoleController;
-use App\Http\Controllers\SuperAdmin\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -75,7 +75,7 @@ Route::middleware(['auth', 'super_admin', 'password_changed', 'no_cache'])
     ->prefix('admin')
     ->name('super-admin.')
     ->group(function () {
-        Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/colleges', [CollegeDepartmentController::class, 'index'])->name('colleges');
         Route::post('/colleges', [CollegeDepartmentController::class, 'storeCollege'])->name('colleges.store');
         Route::put('/colleges/{college}', [CollegeDepartmentController::class, 'updateCollege'])->name('colleges.update');
@@ -162,20 +162,20 @@ Route::middleware(['auth', 'admin_dean', 'password_changed', 'no_cache'])
     ->prefix('dean')
     ->name('admin-dean.')
     ->group(function () {
-        Route::get('/dashboard', [AdminDeanDashboardController::class, 'index'])->name('dashboard');
-        Route::get('/departments', [AdminDeanDepartmentController::class, 'index'])->name('departments');
-        Route::post('/departments', [AdminDeanDepartmentController::class, 'store'])->name('departments.store');
-        Route::put('/departments/{department}', [AdminDeanDepartmentController::class, 'update'])->name('departments.update');
-        Route::delete('/departments/{department}', [AdminDeanDepartmentController::class, 'destroy'])->name('departments.destroy');
-        Route::get('/teachers', [AdminDeanTeacherController::class, 'index'])->name('teachers');
-        Route::get('/designations', [AdminDeanDesignationController::class, 'index'])->name('designations');
-        Route::post('/teachers/{user}/department-chair-designation', [AdminDeanDesignationController::class, 'grantDepartmentChair'])->name('teachers.department-chair.grant');
-        Route::delete('/teachers/{user}/department-chair-designation', [AdminDeanDesignationController::class, 'revokeDepartmentChair'])->name('teachers.department-chair.revoke');
-        Route::post('/users', [AdminDeanUserController::class, 'store'])->name('users.store');
-        Route::post('/users/check-availability', [AdminDeanUserController::class, 'checkAvailability'])->middleware('throttle:60,1,user-availability:')->name('users.availability');
-        Route::post('/users/{user}/check-availability', [AdminDeanUserController::class, 'checkAvailability'])->middleware('throttle:60,1,user-availability:')->name('users.availability.edit');
-        Route::put('/users/{user}', [AdminDeanUserController::class, 'update'])->name('users.update');
-        Route::delete('/users/{user}', [AdminDeanUserController::class, 'destroy'])->name('users.destroy');
+        Route::get('/dashboard', [DeanDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/departments', [DeanDepartmentController::class, 'index'])->name('departments');
+        Route::post('/departments', [DeanDepartmentController::class, 'store'])->name('departments.store');
+        Route::put('/departments/{department}', [DeanDepartmentController::class, 'update'])->name('departments.update');
+        Route::delete('/departments/{department}', [DeanDepartmentController::class, 'destroy'])->name('departments.destroy');
+        Route::get('/teachers', [DeanTeacherController::class, 'index'])->name('teachers');
+        Route::get('/designations', [DeanDesignationController::class, 'index'])->name('designations');
+        Route::post('/teachers/{user}/department-chair-designation', [DeanDesignationController::class, 'grantDepartmentChair'])->name('teachers.department-chair.grant');
+        Route::delete('/teachers/{user}/department-chair-designation', [DeanDesignationController::class, 'revokeDepartmentChair'])->name('teachers.department-chair.revoke');
+        Route::post('/users', [DeanUserController::class, 'store'])->name('users.store');
+        Route::post('/users/check-availability', [DeanUserController::class, 'checkAvailability'])->middleware('throttle:60,1,user-availability:')->name('users.availability');
+        Route::post('/users/{user}/check-availability', [DeanUserController::class, 'checkAvailability'])->middleware('throttle:60,1,user-availability:')->name('users.availability.edit');
+        Route::put('/users/{user}', [DeanUserController::class, 'update'])->name('users.update');
+        Route::delete('/users/{user}', [DeanUserController::class, 'destroy'])->name('users.destroy');
     });
 
 Route::middleware(['auth', 'department_chair', 'password_changed', 'no_cache'])

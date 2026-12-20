@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Middleware\EnsureAccountSessionIsValid;
-use App\Http\Middleware\EnsureAdminDean;
+use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureDean;
 use App\Http\Middleware\EnsureDepartmentChair;
 use App\Http\Middleware\EnsureInstructor;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureStudent;
-use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\PreventBrowserCache;
 use App\Http\Middleware\RecordAuditTrail;
 use Illuminate\Auth\AuthenticationException;
@@ -35,13 +35,13 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $middleware->alias([
-            'admin_dean' => EnsureAdminDean::class,
+            'admin_dean' => EnsureDean::class,
             'department_chair' => EnsureDepartmentChair::class,
             'instructor' => EnsureInstructor::class,
             'no_cache' => PreventBrowserCache::class,
             'password_changed' => EnsurePasswordIsChanged::class,
             'student' => EnsureStudent::class,
-            'super_admin' => EnsureSuperAdmin::class,
+            'super_admin' => EnsureAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

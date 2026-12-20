@@ -17,7 +17,7 @@
 
     <link href="{{ asset('css/portal.css') }}?v={{ filemtime(public_path('css/portal.css')) }}" rel="stylesheet">
     @if (request()->routeIs('super-admin.*'))
-        <link href="{{ asset('css/super-admin.css') }}?v={{ filemtime(public_path('css/super-admin.css')) }}" rel="stylesheet">
+        <link href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}" rel="stylesheet">
     @endif
 
     @stack('styles')
